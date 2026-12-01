@@ -10,7 +10,7 @@ RUN go mod download
 COPY . .
 RUN GOOS=$TARGETOS GOARCH=$TARGETARCH go build -o /out/main main.go
 
-FROM alpine:3.24.3
+FROM alpine:3.24.4
 COPY --from=builder /out/main /app/main
 
 # nobody:nobody. A numeric ID lets Kubernetes verify runAsNonRoot.
